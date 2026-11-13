@@ -1,98 +1,64 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+import { View, Text, Image, StyleSheet } from "react-native";
+export default function App() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
+    <View style={homeStyle.container}>
+      <Text style={homeStyle.title}> Information </Text>
+      <Image source={require('@/assets/images.jpeg')}
+        style={{
+          width: 200,
+          height: 200,
+          borderRadius: 100,
+          borderColor: "lightblue",
+        }
+        }
+      />
+
+      <View>
+        <Text style={homeStyle.title}>สุรศักดิ์ ศุขพร</Text>
+        <Text>ห้อง BIT1/1 เลขที่16</Text>
+        <Text>Fake@gmail.com</Text>
+      </View>
+
+      <View style={{ flexDirection: "row"}}>  
+        <Image source={{ uri: "https://www.swedishnomad.com/wp-content/images/2016/05/Bangkok-reseguide.jpg" }} 
+        style={{
+        width:120,
+        height:120,
+      }}/>
+
+      <Image source={{ uri: "https://www.travelandleisure.com/thmb/qNt0QAkzsMPBBnBuvTFZahrtjPg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-khao-san-road-TODOBANGKOKDOTY0325-442afa5810b0468093e0abb39ef97e76.jpg" }} 
+        style={{
+        width:120,
+        height:120,
+      }}/>
+
+      <Image source={{ uri: "https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/67/2023/08/29092117/Experience-the-captivating-charm-of-Walking-Street-in-Bangkok.jpg" }} 
+        style={{
+        width:120,
+        height:120,
+      }}/>
+      </View>
+
+
+
+    </View>
+  )
 }
 
-export default function HomeScreen() {
-  return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
-  );
-}
-
-const styles = StyleSheet.create({
+const homeStyle = StyleSheet.create({
   container: {
+    backgroundColor: "pink",
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
+    alignItems: "center",
+
   },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
+
   title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
+    color: "white",
+    fontSize: 32,
+      fontWeight: 700,
+    fontStyle: "italic",
+    textAlign: "center",
+    backgroundColor: "green",
+  }
+})
