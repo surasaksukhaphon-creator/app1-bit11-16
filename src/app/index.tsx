@@ -1,64 +1,89 @@
-import { View, Text, Image, StyleSheet } from "react-native";
+//นำเข้า ภาพ ข้อความ วิว จาก ชื่อไลบรารี่
+import { Image, StyleSheet, Text, View } from "react-native";
+
+//ส่งออก เริ่มต้น ฟังก์ชั่น ชื่อฟังก์ชั่น
 export default function App() {
-  return (
-    <View style={homeStyle.container}>
-      <Text style={homeStyle.title}> Information </Text>
-      <Image source={require('@/assets/images.jpeg')}
-        style={{
-          width: 200,
-          height: 200,
-          borderRadius: 100,
-          borderColor: "lightblue",
-        }
-        }
-      />
+return (
+<View style={homeStyle.container}>
 
-      <View>
-        <Text style={homeStyle.title}>สุรศักดิ์ ศุขพร</Text>
-        <Text>ห้อง BIT1/1 เลขที่16</Text>
-        <Text>Fake@gmail.com</Text>
-      </View>
+<Text style={homeStyle.title}>Information</Text>
 
-      <View style={{ flexDirection: "row"}}>  
-        <Image source={{ uri: "https://www.swedishnomad.com/wp-content/images/2016/05/Bangkok-reseguide.jpg" }} 
-        style={{
-        width:120,
-        height:120,
-      }}/>
+<Image 
+ source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThCh-hXrCdUqje2N0RcMhwRheLLWywdqxdCkqfMrxZsw&s=10' }}
+style={{
+width: 140, // กว้าง
+height: 200, // สูง
+borderRadius: 16, // มุมโค้ง
+borderWidth: 3, // ขอบหนา
+borderColor: "white", // สีขอบ
+marginTop: 30, // ระยะห่างด้านบน
+}}
+/>
 
-      <Image source={{ uri: "https://www.travelandleisure.com/thmb/qNt0QAkzsMPBBnBuvTFZahrtjPg=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-khao-san-road-TODOBANGKOKDOTY0325-442afa5810b0468093e0abb39ef97e76.jpg" }} 
-        style={{
-        width:120,
-        height:120,
-      }}/>
-
-      <Image source={{ uri: "https://d2e5ushqwiltxm.cloudfront.net/wp-content/uploads/sites/67/2023/08/29092117/Experience-the-captivating-charm-of-Walking-Street-in-Bangkok.jpg" }} 
-        style={{
-        width:120,
-        height:120,
-      }}/>
-      </View>
+<View style={{marginTop: 30, alignItems: "center",
+backgroundColor: "#5e311786",padding: 20 ,borderRadius: 16,
+}}>
+<Text style={homeStyle.title}>Surasak Sukhaphon</Text>
+<Text style={homeStyle.title}>Fake@gmail.com</Text>
+<Text style={homeStyle.title}>099-809-980-8987</Text>
+   </View>
 
 
 
-    </View>
-  )
+{/* เรียงวัตถุแนวนอน ซ้ายไปขวา */}
+<View style={{flexDirection: "row",
+marginTop: 30,
+}}>
+<Image
+source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPDWHGMqhQ8xER6N8J7OdlXN3AOHNL0BlLaqdKjkdmZg&s=10' }}
+style={{
+width: 140, // กว้าง
+height: 100, // สูง
+borderRadius: 16, // มุมโค้ง
+borderWidth: 3, // ขอบหนา
+borderColor: "white", // สีขอบ
+}}
+/>
+
+<Image
+source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBer6lEPOyCpKh_hkUu3FJX8yfej0_fCK4eyeJd_MEKQ&s=10' }}
+style={{
+width: 140, // กว้าง
+height: 100, // สูง
+borderRadius: 16, // มุมโค้ง
+borderWidth: 3, // ขอบหนา
+borderColor: "white", // สีขอบ
+}}
+/>
+
+<Image
+source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmSBvOt1Jag-DcN7V5ZmDHhpLq4SwYtkZoPbUQOgNOcQ&s=10' }}
+style={{
+width: 140, // กว้าง
+height: 100, // สูง
+borderRadius: 16, // มุมโค้ง
+borderWidth: 3, // ขอบหนา
+borderColor: "white", // สีขอบ
+}}
+/>
+</View>
+
+</View>
+)
 }
 
+//สร้างสไตล์ตกแต่ง
 const homeStyle = StyleSheet.create({
-  container: {
-    backgroundColor: "pink",
-    flex: 1,
-    alignItems: "center",
-
-  },
-
-  title: {
-    color: "white",
-    fontSize: 32,
-      fontWeight: 700,
-    fontStyle: "italic",
-    textAlign: "center",
-    backgroundColor: "green",
-  }
+container: {
+backgroundColor: "#5e311786", // สีพื้นหลัง
+flex: 1, //ขยายเต็มที่
+alignItems: "center",
+},
+title: {
+color: "white", //สีอักษร
+fontSize: 32, //ขนาดอักษร
+fontWeight: 700, //ความหนาอักษร 100-900
+fontStyle: "italic", //เอียง
+textAlign: "center", //
+}
 })
