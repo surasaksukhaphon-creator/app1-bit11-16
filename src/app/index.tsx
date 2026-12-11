@@ -1,89 +1,97 @@
-//นำเข้า ภาพ ข้อความ วิว จาก ชื่อไลบรารี่
-import { Image, StyleSheet, Text, View } from "react-native";
+import {View, Text, StyleSheet, Image} from 'react-native'
 
-//ส่งออก เริ่มต้น ฟังก์ชั่น ชื่อฟังก์ชั่น
-export default function App() {
-return (
-<View style={homeStyle.container}>
+export default function identi(){
+   return(
+      <View style={Styles.Over_View}>
+      <View>
+         <Image source={require('@/assets/images/6911679185748 (1).jpg')}
+         style={{
+            width:200,
+            height:200,
+            borderRadius:100,
+            marginLeft:90,
+            marginTop:70,
+            borderColor:"#733efb",
+            borderWidth:5
+         }} />
+         <Text style={Styles.row_hand1}>สุรศักดิ์ ศุขพร</Text>
+         <Text style={Styles.row_hand2}>ผมมั่วเกินใครจะเชื่อ</Text>
+      </View>
+      <View style={Styles.Cord_Data}>
+         <Text style={Styles.Cord_Text}>ห้อง BIT1/1 เลขที่99</Text>
+         <Text style={Styles.Cord_Text}>Email: FakeGmail.com</Text>
+         <Text style={Styles.Cord_Text}>phone 66+ x4x-x88-x037 </Text>
+      </View>
+      <View>
+         <Text style={Styles.Image_hobby_Text}>ภาพกิจกรรมทั้งหมด</Text>
+      </View>
+      <View style={{flexDirection:'row'}}>
+         <Image source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSWYYrh0SpdWzu-W-gzMnFHTKHXpISg4PTTm9OvXq5C_nHr3pRljrHXhdFx&s=10'}}
+         style={Styles.Image_hobby}/>
+         <Image source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2pSp1Oib2LAIf4r19UC7rj1nkxTIYQ3eQOGwVM6wetw&s=10'}}
+         style={Styles.Image_hobby}/>
+         <Image source={{uri:'https://substackcdn.com/image/fetch/$s_!8jiS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9f6cd37e-ee85-4197-9759-342e496afae7_6720x4480.jpeg'}}
+         style={Styles.Image_hobby}/>
+      </View>
 
-<Text style={homeStyle.title}>Information</Text>
-
-<Image 
- source={{uri:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThCh-hXrCdUqje2N0RcMhwRheLLWywdqxdCkqfMrxZsw&s=10' }}
-style={{
-width: 140, // กว้าง
-height: 200, // สูง
-borderRadius: 16, // มุมโค้ง
-borderWidth: 3, // ขอบหนา
-borderColor: "white", // สีขอบ
-marginTop: 30, // ระยะห่างด้านบน
-}}
-/>
-
-<View style={{marginTop: 30, alignItems: "center",
-backgroundColor: "#5e311786",padding: 20 ,borderRadius: 16,
-}}>
-<Text style={homeStyle.title}>Surasak Sukhaphon</Text>
-<Text style={homeStyle.title}>Fake@gmail.com</Text>
-<Text style={homeStyle.title}>099-809-980-8987</Text>
-   </View>
-
-
-
-{/* เรียงวัตถุแนวนอน ซ้ายไปขวา */}
-<View style={{flexDirection: "row",
-marginTop: 30,
-}}>
-<Image
-source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPDWHGMqhQ8xER6N8J7OdlXN3AOHNL0BlLaqdKjkdmZg&s=10' }}
-style={{
-width: 140, // กว้าง
-height: 100, // สูง
-borderRadius: 16, // มุมโค้ง
-borderWidth: 3, // ขอบหนา
-borderColor: "white", // สีขอบ
-}}
-/>
-
-<Image
-source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBer6lEPOyCpKh_hkUu3FJX8yfej0_fCK4eyeJd_MEKQ&s=10' }}
-style={{
-width: 140, // กว้าง
-height: 100, // สูง
-borderRadius: 16, // มุมโค้ง
-borderWidth: 3, // ขอบหนา
-borderColor: "white", // สีขอบ
-}}
-/>
-
-<Image
-source={{ uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmSBvOt1Jag-DcN7V5ZmDHhpLq4SwYtkZoPbUQOgNOcQ&s=10' }}
-style={{
-width: 140, // กว้าง
-height: 100, // สูง
-borderRadius: 16, // มุมโค้ง
-borderWidth: 3, // ขอบหนา
-borderColor: "white", // สีขอบ
-}}
-/>
-</View>
-
-</View>
-)
+      </View>
+   )
 }
 
-//สร้างสไตล์ตกแต่ง
-const homeStyle = StyleSheet.create({
-container: {
-backgroundColor: "#5e311786", // สีพื้นหลัง
-flex: 1, //ขยายเต็มที่
-alignItems: "center",
-},
-title: {
-color: "white", //สีอักษร
-fontSize: 32, //ขนาดอักษร
-fontWeight: 700, //ความหนาอักษร 100-900
-fontStyle: "italic", //เอียง
-textAlign: "center", //
-}
-})
+const Styles = StyleSheet.create({
+   Text_hand:{
+      fontSize:40,
+      marginLeft:90,
+      color:"#2668ea"
+   },
+   Over_View:{
+      flex:1,
+      backgroundColor:"#f0e5e8"
+   },
+   Image_Style:{
+      backgroundColor:"#4b4bed",
+      borderRadius:30,
+      marginLeft: 2,
+      marginRight: 2
+   },
+
+   row_hand1:{
+      marginLeft:110,
+      marginTop:10,
+      fontSize:30
+   },
+   row_hand2:{
+      marginLeft:100,
+      fontSize:25,
+      color:"#838a8a"
+   },
+
+   Cord_Data:{
+    backgroundColor:'#526bab',
+    marginLeft:10,
+    marginRight:10,
+    borderRadius:20,
+    height:150
+   },
+
+   Cord_Text:{
+      marginTop:5,
+      marginLeft:20,
+      fontSize:30,
+      color:"yellow"
+   },
+
+   Image_hobby_Text:{
+      marginLeft:15,
+      marginTop:10,
+      fontSize:20,
+      color:"#27111195"
+   },
+
+   Image_hobby:{
+      width:120,
+      height:120,
+      borderRadius:40,
+      marginLeft:10
+   }
+});
